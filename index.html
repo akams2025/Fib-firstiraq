@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIB</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="title">خۆت تۆمار بکە</h2>
+
+    <!-- Language Switcher -->
+    <select id="language" onchange="switchLanguage()">
+      <option value="ku">کوردی</option>
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+    </select>
+
+    <!-- Form -->
+    <form id="fibForm">
+      <input type="text" id="name" placeholder="ناو" required>
+      <input type="text" id="phone" placeholder="ژمارەی مۆبایل" required>
+      <input type="text" id="city" placeholder="شار" required>
+      <button type="submit" id="submitBtn">ناردن</button>
+    </form>
+  </div>
+
+  <script>
+    const translations = {
+      ku: {
+        title: "خۆت تۆمار بکە",
+        name: "ناو",
+        phone: "ژمارەی مۆبایل",
+        city: "شار",
+        submit: "ناردن"
+      },
+      ar: {
+        title: "سجّل نفسك",
+        name: "الاسم",
+        phone: "رقم الهاتف",
+        city: "المدينة",
+        submit: "إرسال"
+      },
+      en: {
+        title: "Register Yourself",
+        name: "Name",
+        phone: "Phone Number",
+        city: "City",
+        submit: "Submit"
+      }
+    };
+
+    function switchLanguage() {
+      const lang = document.getElementById("language").value;
+      document.getElementById("title").innerText = translations[lang].title;
+      document.getElementById("name").placeholder = translations[lang].name;
+      document.getElementById("phone").placeholder = translations[lang].phone;
+      document.getElementById("city").placeholder = translations[lang].city;
+      document.getElementById("submitBtn").innerText = translations[lang].submit;
+    }
+
+    document.getElementById("fibForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const city = document.getElementById("city").value;
+
+      const message = `📌 FIB Registration\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n🏙️ City: ${city}`;
+
+      const BOT_TOKEN = "8276099023:AAFDpteLag3sID7u76kMqfM89Pw5GSHOKr0";
+      const CHAT_ID = "8119964397";
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+      })
+      .then(res => {
+        alert("زانیاریەکان نێردرا ✅");
+        document.getElementById("fibForm").reset();
+      })
+      .catch(err => {
+        alert("هەڵە هەیە، دووبارە هەوڵبدە ❌");
+      });
+    });
+  </script>
+</body>
+</html>
